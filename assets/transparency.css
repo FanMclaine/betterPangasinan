@@ -78,6 +78,7 @@ html:not(.js) :is(.section-nav, [data-local-section-nav]) { position: static; }
 .transparency .tp-kpi { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .transparency .tp-kpi strong { display: block; color: var(--blue-deep); font-size: 1.5rem; }
 .transparency .tp-note { background: var(--gold-soft); border-left: 3px solid var(--gold-ink); padding: 14px 18px; margin: 18px 0; }
+.transparency .tp-note p { margin: 0; font: italic 14px/1.55 var(--font-body); }
 .transparency .tp-note p:last-child { margin-bottom: 0; }
 .transparency .tp-section { margin-top: 28px; }
 .transparency .tp-status { color: var(--ink-soft); font-size: .9rem; }
