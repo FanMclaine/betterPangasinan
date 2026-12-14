@@ -86,7 +86,6 @@
     const canvas = node('div', undefined, layout); canvas.className = 'municipality-map-canvas';
     const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 960 660'); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', 'Pangasinan boundaries. Activate a boundary to select its community.'); svg.setAttribute('data-map-svg', ''); canvas.append(svg);
     const detail = node('aside', undefined, layout, 'data-map-detail'); detail.setAttribute('aria-live', 'polite');
-    const credit = node('p', undefined, content, 'data-map-credit'); credit.className = 'municipality-map-credit';
     const sources = node('details', undefined, content); node('summary', 'Sources and boundary limits', sources);
     node('p', 'Population is a dated 2024 census observation, not a current estimate. Administrative listing and boundary dates describe different sources. Simplified boundaries are not a legal survey.', sources);
     const provenance = node('p', undefined, sources);
@@ -186,7 +185,7 @@
         boundary.addEventListener('focus', () => { focused = p.psgc; preview(); }); boundary.addEventListener('blur', () => { focused = null; preview(); });
         const item = node('li', undefined, list); const link = node('a', `${p.name}: ${p.population.toLocaleString('en-PH')} people (2024); ${p.classification}; ${p.geography.barangay_count ?? 'unavailable'} barangays`, item); link.href = profile(p);
       }
-      paint(); status.textContent = mode === 'profile' ? 'Boundary reference: the selected community is highlighted.' : `${records.length}/48 published city and municipality boundaries. Select a community to explore its profile.`; credit.textContent = data.manifest.attribution;
+      paint(); status.textContent = mode === 'profile' ? 'Boundary reference: the selected community is highlighted.' : `${records.length}/48 published city and municipality boundaries. Select a community to explore its profile.`;
       provenance.textContent = `Population: Philippine Statistics Authority, July 1, 2024; administrative listing ${data.manifest.registry_release}. Boundaries represent ${data.manifest.boundary_metadata.boundaryYearRepresented}, built ${data.manifest.boundary_metadata.buildDate}. Barangays: PSGC Cloud, an unofficial snapshot; no official PSA release currency is asserted.`;
       return optionalData.then(value => { if (!destroyed) { try { canonical = districtData(value, records); } catch { canonical = null; } rendered = undefined; paint(); } return instance; });
     }).catch(() => {
